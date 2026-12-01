@@ -486,7 +486,8 @@ def main() -> int:
             )
             relpath = os.path.relpath(abspath, rizin_path)
 
-            if relpath.startswith("subproject") or relpath.startswith("test"):
+            # Generated files live in "build/"
+            if relpath.startswith(("subprojects", "test", "build")):
                 continue
 
             namespace, _ = cmd_parser.parse_known_args(shlex.split(command["command"]))
