@@ -53,3 +53,39 @@ jobs:
         languages: python
     - name: Run CodeQL
       uses: github/codeql-action/analyze@v4
+
+  bindgen-linter:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout rizin (stable)
+        if: (github.event.merge_group.base_ref || github.ref) == 'refs/heads/stable'
+        uses: actions/checkout@v7
+        with:
+          repository: rizinorg/rizin
+          path: rizin
+          ref: stable
+      - name: Checkout rizin (dev)
+        if: (github.event.merge_group.base_ref || github.ref) != 'refs/heads/stable'
+        uses: actions/checkout@v7
+        with:
+          repository: rizinorg/rizin
+          path: rizin
+          ref: dev
+      - name: Checkout rz-bindgen
+        uses: actions/checkout@v7
+        with:
+          path: rz-bindgen
+      - name: Install dependencies
+        run: |
+          sudo pip install meson
+          sudo apt update
+          sudo apt install libclang-18-dev
+      - name: Setup rizin build
+        working-directory: rizin
+        run: meson setup build
+      - name: Run rz-bindgen linter
+        run: |
+          python3 rz-bindgen/src/lint.py \
+                  --clang-path "/usr/lib/llvm-18/lib" \
+                  --clang-args "-resource-dir=$(clang -print-resource-dir) " \
+                  --rizin-path rizin
