@@ -43,6 +43,7 @@ RUN
 
 NAME=3-cle_bin_plugin.py
 FILE=--
+COLOR=1
 CMDS=<<EOF
 !echo -e "e scr.color=0\ni\nis\niS\noml\niz" | python3 ../examples/3-cle_bin_plugin.py bins/elf/ls
 echo
@@ -369,6 +370,7 @@ RUN
 
 NAME=4a-rz_cmd.py
 FILE=--
+COLOR=1
 CMDS=<<EOF
 !echo -e "e scr.color=0\nu?\nuh" | python3 ../examples/4a-rz_cmd.py
 EOF
