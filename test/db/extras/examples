@@ -1,5 +1,6 @@
 NAME=4b-rz_cmd.py
 FILE=bins/elf/ls
+COLOR=1
 CMDS=<<EOF
 aaa
 #!python ../examples/4b-rz_cmd.py
