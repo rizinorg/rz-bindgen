@@ -1,0 +1,15 @@
+NAME=tiny.py
+FILE=--
+COLOR=0
+CMDS=<<EOF
+!echo q | python3 scripts/tiny.py
+echo
+EOF
+EXPECT=<<EOF
+Loaded 1 file(s)
+Corefile #1 has 1 binfile(s)
+ * bins/elf/analysis/tiny.elf 45
+[0x00010020]> 
+EOF
+EXPECT_ERR=
+RUN

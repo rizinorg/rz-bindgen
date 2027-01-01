@@ -383,6 +383,14 @@ def bind_io(io_h: Header) -> None:
     Class(io_h, typedef="RzIOPlugin")
 
 
+@threaded_header("rz_util/rz_log.h")
+def bind_num(log_h: Header) -> None:
+    """
+    RzLogLevel
+    """
+    Enum(log_h, typedef="RzLogLevel")
+
+
 @threaded_header("rz_util/rz_num.h")
 def bind_num(num_h: Header) -> None:
     """
