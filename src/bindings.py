@@ -384,7 +384,7 @@ def bind_io(io_h: Header) -> None:
 
 
 @threaded_header("rz_util/rz_log.h")
-def bind_num(log_h: Header) -> None:
+def bind_log(log_h: Header) -> None:
     """
     RzLogLevel
     """
